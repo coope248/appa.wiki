@@ -1,7 +1,7 @@
 **Welcome to the appa wiki!**
 
 # Contents
-* [Getting Started](# Getting Started)
+* [Getting Started](#Getting Started)
 
 # Getting Started
 
