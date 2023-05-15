@@ -1,11 +1,137 @@
 **Welcome to the appa wiki!**
 
 # Contents
-* [Getting Started](#Getting-Started)
+* [Getting Started](#getting-started)
+* [Basic Usage](#basic-usage)
+* [Advanced Plotting](#advanced-plotting)
 
 # Getting Started
 
 * You can download appa from [PyPI](https://pypi.org/project/appa/)
 * Use one of the [examples](https://github.com/coope248/appa/tree/main/examples) to see how appa is used and the kind of outputs to expect
 * Read through the rest of the wiki for more detailed information on how to use appa
+***
+# Basic Usage
 
+Appa has two basic classes that are used to calculate trajectories. The first is the **Propagator** class. Importing the class and creating a basic propagator (central body of Earth and no perturbations) can be seen in the following code:
+
+```python
+from appa import Propagator
+basic_propagator = Propagator()
+```
+
+To use the propagator, there must be a **Spacecraft** object to use it with. This object holds the physical data and trajectory history. To import the class and create a spacecraft in a 500km altitude circular orbit see the code below that also introduces appa's built in dictionary of celestial bodies.
+
+```python
+import math
+from appa import Spacecraft
+from appa import bodies
+
+earth_radius = bodies["EARTH"]["radius"]
+earth_mu = bodies["EARTH"]["mu"]
+
+parking_orbit_radius = earth_radius + 500
+parking_orbit_velocity = math.sqrt(earth_mu/parking_orbit_radius)
+
+initial_time = 0 #defined in seconds since J2000
+initial_position = [parking_orbit_radius, 0, 0]  # [x, y, z]
+initial_velocity = [0, parking_orbit_velocity, 0]  # [vx, vy, vz]
+
+sc = Spacecraft(initial_time, initial_position, initial_velocity)
+```
+
+Finally, to propagate the spacecraft's trajectory use the propagate method of the spacecraft object. To see the trajectory plotted, use the plot method. A basic example is seen below
+
+```python
+final_time = initial_time + 6000
+dt = 10
+sc.propagate(basic_propagator,final_time,dt)
+sc.plot()
+```
+![](https://github.com/coope248/appa/blob/main/images/Basic_Usage.png)
+# Advanced Plotting
+
+The simple example given is just the most basic way to plot a single trajectory. There are many ways to customize and improve the orbital visualizations.
+
+## Plotting Multiple Trajectories
+Multiple spacecraft trajectories can be added to a plot by using the plotly figure returned by the plot method. The code below creates two spacecrafts and plots them on the same figure.
+
+```python
+import math
+from appa import Propagator
+from appa import Spacecraft
+from appa import bodies
+
+basic_propagator = Propagator()
+
+
+earth_radius = bodies["EARTH"]["radius"]
+earth_mu = bodies["EARTH"]["mu"]
+
+parking_orbit_radius = earth_radius + 500
+parking_orbit_velocity = math.sqrt(earth_mu/parking_orbit_radius)
+
+initial_time = 0 #defined in seconds since J2000
+initial_position = [parking_orbit_radius, 0, 0]  # [x, y, z]
+initial_velocity = [0, parking_orbit_velocity, 0]  # [vx, vy, vz]
+
+sc = Spacecraft(initial_time, initial_position, initial_velocity)
+
+initial_velocity = [0, parking_orbit_velocity + 0.2, 0]
+sc2 = Spacecraft(initial_time, initial_position, initial_velocity)
+
+
+
+final_time = initial_time + 6000
+dt = 10
+sc.propagate(basic_propagator, final_time, dt)
+sc2.propagate(basic_propagator, final_time, dt)
+figure = sc.plot(show=False)
+sc2.add_plot(figure)
+
+```
+![](https://github.com/coope248/appa/blob/main/images/Plotting_Multiple_Trajectories.png)
+
+## Trace Colors
+It may be hard to tell the difference between two trajectories. You can change the plot color for a spacecraft by setting the color property of the spacecraft object or by passing the color via the keyword argument to either the `plot` or `add_plot` methods. The color property is a tuple of RGB values from 0 to 255. A snippet of the previous code is modified below to change the color of both traces.
+
+```python
+sc.color = (0,255,0)
+figure = sc.plot(show=False)
+sc2.add_plot(figure,color=(255,0,0))
+```
+
+## Spacecraft Naming
+
+It may be useful to give each spacecraft object a name that is more descriptive. This can be done by setting the name property of the spacecraft object or by passing the keyword argument to the `plot` or `add_plot` methods. The code snippet has been modified further to show an example of spacecraft naming.
+
+```python
+sc.color = (0,255,0)
+sc.name = "Circular Orbit"
+figure = sc.plot(show=False)
+sc2.add_plot(figure,color=(255,0,0), name="Elliptical Orbit")
+
+```
+![](https://github.com/coope248/appa/blob/main/images/Spacecraft_Naming.png)
+## Adding Celestial Bodies
+
+Appa can use ephemeris data to plot celestial bodies from the years 1950 to 2050. This is done using the appa toolbox. The following code imports the toolbox with the ephemeris data and plots a few celestial bodies over a timeframe. These methods can be used almost interchangeably with the spacecraft `plot` and `add_plot` methods.
+
+```python
+from appa import toolbox as tb
+
+initial_time = -1000000000
+final_time = 1000000000
+time_frame = (initial_time, final_time)
+
+dt = 10000
+frame = "ECLIPJ2000"
+observer = "SUN"
+
+fig = tb.plot_body("MERCURY BARYCENTER", time_frame, dt,frame, observer, show=False, color=(150,150,150))
+tb.add_body_plot(fig,"VENUS BARYCENTER", time_frame, dt,frame, observer, show=False, color=(181,109,58))
+tb.add_body_plot(fig,"EARTH BARYCENTER", time_frame, dt,frame, observer, show=False, color=(0,0,255))
+tb.add_body_plot(fig,"MARS BARYCENTER", time_frame, dt,frame, observer, show=False, color=(255,0,0))
+fig.show()
+```
+![](https://github.com/coope248/appa/blob/main/images/Celestial_Plotting.png)
