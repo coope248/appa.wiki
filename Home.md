@@ -1,10 +1,12 @@
 **Welcome to the appa wiki!**
 
+
+
 # Contents
 * [Getting Started](#getting-started)
 * [Basic Usage](#basic-usage)
 * [Advanced Plotting](#advanced-plotting)
-* [Orbital Perturbations](#orbital-perturbations)
+* [Advanced Trajectories](#advanced-trajectories)
 
 # Getting Started
 
@@ -145,8 +147,16 @@ So far, all of the propagators have been purely two-body orbits (Earth and the s
 
 * Low Thrust Maneuver (`"low_thrust"`) -- uses the spacecraft's thrust property to add to the acceleration calculated by the EOMs.
 
+[//]: # "Need to add VNB frame capability for low_thrust"
+[//]: # "J2"
+[//]: # "Drag"
 
 ## Multi-body System
 You may also want to take the gravities of other bodies into consideration. To do this, set the propagator object's bodies property to a list of bodies to be included (using all caps, similar to using `plot_body` or `add_body_plot` from the toolbox) An example of two spacecraft with the same initial conditions, with one taking into account the moon's gravity and one using only a two-body propagator, is shown below.
 
 ![](https://github.com/coope248/appa/blob/main/images/Multibody_System.png)
+
+## Stop Conditions
+The `propagate` method also accepts a keyword argument called `stop_cond` which allows you to pass a list of functions that are in the form of `stop_bool = func(time,state)`. If **any** function in the list returns true, the propagation is stopped. The appa toolbox contains a set of built-in stop condition functions that can be used (along with the functools partial function) to create common stop conditions. More about this is discussed in the toolbox documentation.
+
+**Note:** the dt value used for the propagation can greatly affect how close to the actual stop condition it is possible to stop at.
