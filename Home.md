@@ -4,6 +4,7 @@
 * [Getting Started](#getting-started)
 * [Basic Usage](#basic-usage)
 * [Advanced Plotting](#advanced-plotting)
+* [Orbital Perturbations](#orbital-perturbations)
 
 # Getting Started
 
@@ -136,3 +137,16 @@ tb.add_body_plot(fig,"MARS BARYCENTER", time_frame, dt,frame, observer, show=Fal
 fig.show()
 ```
 ![](https://github.com/coope248/appa/blob/main/images/Celestial_Plotting.png)
+
+# Advanced Trajectories
+
+## Orbital Perturbations
+So far, all of the propagators have been purely two-body orbits (Earth and the spacecraft). To add more fidelity to the simulated trajectory, we must add perturbations to the propagator. This can be done by passing the perturbations in a list to the Propagator object constructor or using the `add_perturbation` method. The currently supported perturbations and their string values are listed below.
+
+* Low Thrust Maneuver (`"low_thrust"`) -- uses the spacecraft's thrust property to add to the acceleration calculated by the EOMs.
+
+
+## Multi-body System
+You may also want to take the gravities of other bodies into consideration. To do this, set the propagator object's bodies property to a list of bodies to be included (using all caps, similar to using `plot_body` or `add_body_plot` from the toolbox) An example of two spacecraft with the same initial conditions, with one taking into account the moon's gravity and one using only a two-body propagator, is shown below.
+
+![](https://github.com/coope248/appa/blob/main/images/Multibody_System.png)
