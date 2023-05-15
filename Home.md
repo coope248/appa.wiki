@@ -100,6 +100,7 @@ sc.color = (0,255,0)
 figure = sc.plot(show=False)
 sc2.add_plot(figure,color=(255,0,0))
 ```
+![](https://github.com/coope248/appa/blob/main/images/Trace_color.png)
 
 ## Spacecraft Naming
 
