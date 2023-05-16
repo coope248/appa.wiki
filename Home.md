@@ -124,6 +124,8 @@ Appa can use ephemeris data to plot celestial bodies from the years 1950 to 2050
 ```python
 from appa import toolbox as tb
 
+tb.load_ephemeris()
+
 initial_time = -1000000000
 final_time = 1000000000
 time_frame = (initial_time, final_time)
