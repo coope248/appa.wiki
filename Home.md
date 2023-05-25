@@ -39,8 +39,9 @@ parking_orbit_velocity = math.sqrt(earth_mu/parking_orbit_radius)
 initial_time = 0 #defined in seconds since J2000
 initial_position = [parking_orbit_radius, 0, 0]  # [x, y, z]
 initial_velocity = [0, parking_orbit_velocity, 0]  # [vx, vy, vz]
+initial_state = initial_position + initial_velocity
 
-sc = Spacecraft(initial_time, initial_position, initial_velocity)
+sc = Spacecraft(initial_time, initial_state)
 ```
 
 Finally, to propagate the spacecraft's trajectory use the propagate method of the spacecraft object. To see the trajectory plotted, use the plot method. A basic example is seen below
@@ -77,11 +78,14 @@ parking_orbit_velocity = math.sqrt(earth_mu/parking_orbit_radius)
 initial_time = 0 #defined in seconds since J2000
 initial_position = [parking_orbit_radius, 0, 0]  # [x, y, z]
 initial_velocity = [0, parking_orbit_velocity, 0]  # [vx, vy, vz]
+initial_state = initial_position + initial_velocity
 
-sc = Spacecraft(initial_time, initial_position, initial_velocity)
+sc = Spacecraft(initial_time, initial_state)
 
 initial_velocity = [0, parking_orbit_velocity + 0.2, 0]
-sc2 = Spacecraft(initial_time, initial_position, initial_velocity)
+initial_state = initial_position + initial_velocity
+
+sc = Spacecraft(initial_time, initial_state)
 
 
 
