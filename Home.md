@@ -7,6 +7,7 @@
 * [Basic Usage](#basic-usage)
 * [Advanced Plotting](#advanced-plotting)
 * [Advanced Trajectories](#advanced-trajectories)
+* [Appa Toolbox] (#appa-toolbox)
 
 # Getting Started
 
@@ -85,7 +86,7 @@ sc = Spacecraft(initial_time, initial_state)
 initial_velocity = [0, parking_orbit_velocity + 0.2, 0]
 initial_state = initial_position + initial_velocity
 
-sc = Spacecraft(initial_time, initial_state)
+sc2 = Spacecraft(initial_time, initial_state)
 
 
 
@@ -166,3 +167,6 @@ You may also want to take the gravities of other bodies into consideration. To d
 The `propagate` method also accepts a keyword argument called `stop_cond` which allows you to pass a list of functions that are in the form of `stop_bool = func(time,state)`. If **any** function in the list returns true, the propagation is stopped. The appa toolbox contains a set of built-in stop condition functions that can be used (along with the functools partial function) to create common stop conditions. More about this is discussed in the toolbox documentation.
 
 **Note:** the dt value used for the propagation can greatly affect how close to the actual stop condition it is possible to stop at.
+
+# Appa Toolbox
+Appa includes a toolbox with some useful functions for plotting or analyzing trajectories and orbital states. These are used frequently when creating specific orbits, creating stop condition functions, and plotting orbital information
