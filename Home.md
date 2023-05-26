@@ -7,7 +7,7 @@
 * [Basic Usage](#basic-usage)
 * [Advanced Plotting](#advanced-plotting)
 * [Advanced Trajectories](#advanced-trajectories)
-* [Appa Toolbox] (#appa-toolbox)
+* [Appa Toolbox](#appa-toolbox)
 
 # Getting Started
 
