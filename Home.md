@@ -154,8 +154,10 @@ So far, all of the propagators have been purely two-body orbits (Earth and the s
 
 * Low Thrust Maneuver (`"low_thrust"`) -- uses the spacecraft's thrust property to add to the acceleration calculated by the EOMs
 ![](https://github.com/coope248/appa/blob/main/images/low_thrust_screenshot.png)
+
 * J2 ('"J2"') -- takes into account the oblateness of Earth
 ![](https://github.com/coope248/appa/blob/main/images/J2.png)
+
 * Atmospheric Drag ('"atmo_drag"') -- uses the spacecraft's 'ballistic_coefficient' property to calculate the drag due to Earths atmosphere
 
 ## Multi-body System
