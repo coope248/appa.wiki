@@ -152,11 +152,11 @@ fig.show()
 ## Orbital Perturbations
 So far, all of the propagators have been purely two-body orbits (Earth and the spacecraft). To add more fidelity to the simulated trajectory, we must add perturbations to the propagator. This can be done by passing the perturbations in a list to the Propagator object constructor or using the `add_perturbation` method. The currently supported perturbations and their string values are listed below.
 
-* Low Thrust Maneuver (`"low_thrust"`) -- uses the spacecraft's thrust property to add to the acceleration calculated by the EOMs.
-
-[//]: # "Need to add VNB frame capability for low_thrust"
-[//]: # "J2"
-[//]: # "Drag"
+* Low Thrust Maneuver (`"low_thrust"`) -- uses the spacecraft's thrust property to add to the acceleration calculated by the EOMs
+![](https://github.com/coope248/appa/blob/main/images/low_thrust_screenshot.png)
+* J2 ('"J2"') -- takes into account the oblateness of Earth
+![](https://github.com/coope248/appa/blob/main/images/J2.png)
+* Atmospheric Drag ('"atmo_drag"') -- uses the spacecraft's 'ballistic_coefficient' property to calculate the drag due to Earths atmosphere
 
 ## Multi-body System
 You may also want to take the gravities of other bodies into consideration. To do this, set the propagator object's bodies property to a list of bodies to be included (using all caps, similar to using `plot_body` or `add_body_plot` from the toolbox) An example of two spacecraft with the same initial conditions, with one taking into account the moon's gravity and one using only a two-body propagator, is shown below.
@@ -164,7 +164,7 @@ You may also want to take the gravities of other bodies into consideration. To d
 ![](https://github.com/coope248/appa/blob/main/images/Multibody_System.png)
 
 ## Stop Conditions
-The `propagate` method also accepts a keyword argument called `stop_cond` which allows you to pass a list of functions that are in the form of `stop_bool = func(time,state)`. If **any** function in the list returns true, the propagation is stopped. The appa toolbox contains a set of built-in stop condition functions that can be used (along with the functools partial function) to create common stop conditions. More about this is discussed in the toolbox documentation.
+The `propagate` method also accepts a keyword argument called `stop_cond` which allows you to pass a list of functions that are in the form of `stop_bool = func(time,state)`. If **any** function in the list returns true, the propagation is stopped. The appa toolbox contains a set of built-in stop condition functions that can be used (along with the functools partial function) to create common stop conditions.
 
 ![](https://github.com/coope248/appa/blob/main/images/Stop_Conditions.png)
 
