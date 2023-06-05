@@ -166,6 +166,8 @@ You may also want to take the gravities of other bodies into consideration. To d
 ## Stop Conditions
 The `propagate` method also accepts a keyword argument called `stop_cond` which allows you to pass a list of functions that are in the form of `stop_bool = func(time,state)`. If **any** function in the list returns true, the propagation is stopped. The appa toolbox contains a set of built-in stop condition functions that can be used (along with the functools partial function) to create common stop conditions. More about this is discussed in the toolbox documentation.
 
+![](https://github.com/coope248/appa/blob/main/images/Stop_Conditions.png)
+
 **Note:** the dt value used for the propagation can greatly affect how close to the actual stop condition it is possible to stop at.
 
 # Appa Toolbox
